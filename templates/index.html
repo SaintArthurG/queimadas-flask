@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Simples de Queimadas - SISFOGO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Monitor Simples de Queimadas no Brasil</h1>
+            <p>
+                Dados públicos de ocorrências de incêndios florestais consultados diretamente
+                na API aberta do <strong>SISFOGO (IBAMA)</strong>.
+            </p>
+        </header>
+
+        <form method="get" action="/" class="filtro">
+            <label for="limite">Quantidade de registros:</label>
+            <select name="limite" id="limite">
+                {% for opcao in [10, 15, 30, 50] %}
+                    <option value="{{ opcao }}" {% if limite == opcao %}selected{% endif %}>
+                        {{ opcao }} registros
+                    </option>
+                {% endfor %}
+            </select>
+            <button type="submit">Atualizar</button>
+        </form>
+
+        {% if erro %}
+            <div class="erro">{{ erro }}</div>
+        {% else %}
+            <section class="resumo">
+                <div class="card">
+                    <span class="label">Total na base da API</span>
+                    <strong class="valor">{{ total_api }}</strong>
+                </div>
+                <div class="card">
+                    <span class="label">Registros exibidos</span>
+                    <strong class="valor">{{ total_exibido }}</strong>
+                </div>
+                <div class="card">
+                    <span class="label">Com combate registrado</span>
+                    <strong class="valor">{{ com_combate }}</strong>
+                </div>
+            </section>
+
+            <section class="tabela-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nº ROI</th>
+                            <th>Data de início</th>
+                            <th>UF</th>
+                            <th>Município</th>
+                            <th>Bioma</th>
+                            <th>Área estimada</th>
+                            <th>Houve combate?</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in ocorrencias %}
+                            <tr>
+                                <td>{{ item.numero_roi }}</td>
+                                <td>{{ item.data_inicio }}</td>
+                                <td>{{ item.estado }}</td>
+                                <td>{{ item.municipio }}</td>
+                                <td>{{ item.bioma }}</td>
+                                <td>{{ item.area_queimada }}</td>
+                                <td>{{ item.houve_combate }}</td>
+                                <td>{{ item.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
