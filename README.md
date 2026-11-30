@@ -1,4 +1,4 @@
-# Monitor Simples de Queimadas no Brasil (Flask + API SISFOGO)
+# Monitor de Queimadas no Brasil (Flask + API SISFOGO)
 
 ## 1. Descrição do projeto
 
